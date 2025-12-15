@@ -1,0 +1,21 @@
+PROYECTO: TaskManager v1.0.0 - Base
+
+DESCRIPCIÓN: Aplicación de consola básica para la gestión de tickets/tareas persistente en MySQL
+
+ESTADO: Versión estable
+
+REQUISITOS DEL SISTEMA: Java 17 <+ - MySQL - Maven
+
+EXPLICACIÓN CARPETA + CLASES + INTERFACES + ENUM:
+
+carpeta: domain
+clase: Ticket: Esta clase representa la entidad principal del sistema, mapeada a la tabla tickets en la base de datos. Define la estructura de cada tarea o incidencia registrada.
+Enum: EstadoTarea: Son los estados que se pueden elegir para las tareas
+
+carpeta: repository
+interfaz: TicketRepository: utiliza convenciones de nombres de Spring Data JPA y consultas personalizadas (@Query) para definir cómo interactuar con los datos En esencia, este repository es el puente entre el código Java (el TicketService) y la base de datos MySQL, permitiendo consultas complejas con código Java limpio y conciso.
+
+carpeta: service
+interfaz: TicketService: Define el contrato de todas las operaciones que se pueden realizar sobre la entidad Ticket. Separa la lógica de negocio de la implementación de la base de datos y de la capa de presentación (el MenuRunner).
+clase: TicketServiceImpl: Contiene la lógica de negocio real. Implementa todos los métodos definidos en la interfaz TicketService.java, actuando como el intermediario entre el MenuRunner y el acceso a la base de datos a través del TicketRepository.
+
